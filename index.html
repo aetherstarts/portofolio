@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAREL DESTROYER - DASHBOARD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;600&family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+    
+    <style>
+        :root {
+            --bg-color: #05050a;
+            --accent-purple: #9b59ff;
+            --deep-purple: #1a0b2e;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --neon-glow: 0 0 15px rgba(155, 89, 255, 0.5);
+            --border-glass: rgba(155, 89, 255, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(155, 89, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(155, 89, 255, 0.05) 0%, transparent 40%);
+            color: #f0e6ff;
+            font-family: 'Exo 2', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- PREMIUM BACKGROUND --- */
+        .grid-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(155, 89, 255, 0.03) 1px, transparent 1px), 
+                              linear-gradient(90deg, rgba(155, 89, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px; z-index: -1;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 50px auto;
+            padding: 0 20px;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HEADER PREMIUM --- */
+        .header-card {
+            background: linear-gradient(145deg, rgba(30, 15, 60, 0.4), rgba(10, 5, 25, 0.6));
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 40px 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin-bottom: 30px;
+        }
+
+        .profile-container {
+            position: relative;
+            width: 130px; height: 130px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-img {
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border: 2px solid var(--accent-purple);
+            padding: 5px;
+            object-fit: cover;
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow { 0% { box-shadow: 0 0 10px var(--accent-purple); } 100% { box-shadow: 0 0 25px var(--accent-purple); } }
+
+        .header-card h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--accent-purple);
+            font-size: 2rem;
+        }
+
+        .header-card p {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--accent-purple);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        /* --- INFO SECTIONS --- */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .glass-card:hover { border-color: var(--accent-purple); background: rgba(155, 89, 255, 0.05); }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--accent-purple);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .info-label { font-size: 0.7rem; text-transform: uppercase; color: rgba(255,255,255,0.4); font-family: 'Share Tech Mono'; }
+        .info-value { font-size: 1rem; color: #fff; font-weight: 600; font-family: 'Rajdhani'; }
+
+        /* --- PROGRESS BARS PREMIUM --- */
+        .skill-item { margin-bottom: 20px; }
+        .skill-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-family: 'Rajdhani'; font-weight: 700; }
+        
+        .progress-bg {
+            height: 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6a11cb 0%, #9b59ff 100%);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        /* Efek Kilauan Jalan */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine { 0% { left: -100%; } 100% { left: 100%; } }
+
+        /* --- LINK ITEMS PREMIUM --- */
+        .link-card {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            background: rgba(155, 89, 255, 0.03);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card:hover {
+            transform: scale(1.03) translateX(5px);
+            background: rgba(155, 89, 255, 0.1);
+            border-color: var(--accent-purple);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .link-icon {
+            width: 45px; height: 45px;
+            background: rgba(155, 89, 255, 0.1);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 15px;
+            color: var(--accent-purple);
+            font-size: 1.2rem;
+            border: 1px solid var(--border-glass);
+        }
+
+        .link-content h4 { color: #fff; font-family: 'Rajdhani'; font-size: 1.1rem; }
+        .link-content p { color: rgba(255,255,255,0.4); font-size: 0.75rem; }
+
+        .badge {
+            position: absolute; top: 12px; right: 15px;
+            padding: 3px 8px; border-radius: 6px;
+            font-size: 0.6rem; font-weight: 900;
+            font-family: 'Share Tech Mono';
+            background: rgba(155, 89, 255, 0.2);
+            color: var(--accent-purple);
+            border: 1px solid var(--border-glass);
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            margin-top: 50px;
+            padding-bottom: 40px;
+            text-align: center;
+            opacity: 0.4;
+            font-family: 'Share Tech Mono';
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+
+    <div class="container">
+        <header class="header-card">
+            <div class="profile-container">
+                <img src="https://files.catbox.moe/9vzo1i.jpg" alt="Profile" class="profile-img">
+            </div>
+            <h1>FAREL</h1>
+            <p>Seorang Kang Rename Yang Paling Plenger</p>
+        </header>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-fingerprint"></i> IDENTITY CARD</div>
+            <div class="info-grid">
+                <div>
+                    <p class="info-label">Name</p>
+                    <p class="info-value">Farel Pratama Putra</p>
+                </div>
+                <div>
+                    <p class="info-label">Age</p>
+                    <p class="info-value">14 Years</p>
+                </div>
+                <div>
+                    <p class="info-label">Religion</p>
+                    <p class="info-value">Islam</p>
+                </div>
+                <div>
+                    <p class="info-label">Place of birth</p>
+                    <p class="info-value">Muntok</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <div class="section-title"><i class="fas fa-microchip"></i> SKILL</div>
+            
+            <div class="skill-item">
+                <div class="skill-header"><span>JavaScript</span><span>85%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header"><span>NodeJs</span><span>75%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+
+            <div class="skill-item">
+                <div class="skill-header"><span>Python</span><span>32%</span></div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 32%;"></div></div>
+            </div>
+        </div>
+
+        <div class="section-title" style="padding-left: 10px;"><i class="fas fa-users"></i> COMMUNITY</div>
+        
+        <a href="https://t.me/roompublikparel" class="link-card">
+            <span class="badge">ENCRYPTED</span>
+            <div class="link-icon"><i class="fab fa-telegram-plane"></i></div>
+            <div class="link-content">
+                <h4>Telegram Group</h4>
+                <p>Join Farel's open chat group</p>
+            </div>
+        </a>
+
+        <a href="#" class="link-card">
+            <span class="badge">UPLINK</span>
+            <div class="link-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="link-content">
+                <h4>WhatsApp Community</h4>
+                <p>Join Farel's WhatsApp Community</p>
+            </div>
+        </a>
+
+        <div class="section-title" style="padding-left: 10px; margin-top: 30px;"><i class="fas fa-share-alt"></i> SOCIAL MEDIA</div>
+
+        <a href="https://tiktok.com/@farelmodsss11" class="link-card">
+            <div class="link-icon"><i class="fab fa-tiktok"></i></div>
+            <div class="link-content">
+                <h4>TikTok</h4>
+                <p>Don't forget to follow my TikTok account</p>
+            </div>
+        </a>
+
+        <a href="https://youtube.com/@FarelDestroyer-v7c" class="link-card">
+            <span class="badge">BROADCAST</span>
+            <div class="link-icon"><i class="fab fa-youtube"></i></div>
+            <div class="link-content">
+                <h4>YouTube</h4>
+                <p>Please subscribe to my youtube channel</p>
+            </div>
+        </a>
+
+        <div class="section-title" style="padding-left: 10px; margin-top: 30px;"><i class="fas fa-code"></i> DEVELOPER ZONE</div>
+
+        <a href="https://github.com/aetherstarts" class="link-card">
+            <span class="badge">SOURCE</span>
+            <div class="link-icon"><i class="fab fa-github"></i></div>
+            <div class="link-content">
+                <h4>GitHub Profile</h4>
+                <p>This website is officially made by Farel.</p>
+            </div>
+        </a>
+
+        <a href="https://t.me/FarelModsss" class="link-card">
+            <div class="link-icon"><i class="fas fa-paper-plane"></i></div>
+            <div class="link-content">
+                <h4>Telegram Contact</h4>
+                <p>Farel's Telegram</p>
+            </div>
+        </a>
+
+        <div class="section-title" style="padding-left: 10px; margin-top: 30px;"><i class="fas fa-heart"></i> DONATION</div>
+
+        <a href="https://saweria.co/AiiSima" class="link-card" style="border-color: rgba(255, 193, 7, 0.3);">
+            <div class="link-icon" style="color: #ffc107; background: rgba(255, 193, 7, 0.05);"><i class="fas fa-coffee"></i></div>
+            <div class="link-content">
+                <h4 style="color: #ffc107;">Saweria</h4>
+                <p>Help support me by giving me five thousand, okay? Thank you.</p>
+            </div>
+        </a>
+
+        <footer class="footer">
+            <p>QUANTUM LOGIN: FAREL DESTROYER</p>
+            <p style="margin-top: 5px;">&copy; 2026 - Thursday, January 29</p>
+        </footer>
+    </div>
+
+</body>
+</html>
